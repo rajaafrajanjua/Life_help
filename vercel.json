@@ -3,6 +3,6 @@
   "outputDirectory": "build",
   "framework": "create-react-app",
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|privacy-policy[.]html$|policy-cove-icon[.]svg$).*)", "destination": "/index.html" }
   ]
 }

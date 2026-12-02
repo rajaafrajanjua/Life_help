@@ -43,21 +43,7 @@ export default function Navbar({ onBook }) {
         }}>
           {/* Logo */}
           <a href="#top" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            {/* Lighthouse / cove mark */}
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="36" height="36" rx="10" fill="url(#lg)"/>
-              {/* Simple lighthouse silhouette */}
-              <rect x="15" y="8" width="6" height="12" rx="1" fill="white" opacity="0.9"/>
-              <polygon points="13,20 23,20 21,28 15,28" fill="white" opacity="0.7"/>
-              <rect x="17" y="5" width="2" height="3" rx="1" fill="#c9952a"/>
-              <path d="M10 30 Q18 24 26 30" stroke="white" strokeWidth="1.5" fill="none" opacity="0.5"/>
-              <defs>
-                <linearGradient id="lg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#1a8c8c"/>
-                  <stop offset="1" stopColor="#0d1f3c"/>
-                </linearGradient>
-              </defs>
-            </svg>
+            <img src={`${process.env.PUBLIC_URL}/policy-cove-icon.svg`} width="36" height="36" alt="" />
             <span style={{
               fontFamily: 'Syne, sans-serif', fontWeight: 800,
               fontSize: '20px', color: '#fff', letterSpacing: '-0.4px',

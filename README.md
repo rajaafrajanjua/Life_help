@@ -1,5 +1,11 @@
 # Getting Started with Create React App
 
+## Website entry form
+
+The form API uses the existing server-only `GMAIL_USER` and `GMAIL_APP_PASS` settings. Lead notifications go to the existing website inquiry inbox (`GMAIL_USER`) by default. Set `LEAD_NOTIFICATION_EMAIL` to use a different approved internal inbox. The React development server serves the same API and reads these settings from `.env.local`. Restart it after changing settings. Test with fictional details because a successful local submission sends a real notification. The form and footer link to the bundled Privacy Policy. Confirm the displayed contact-permission wording before publishing.
+
+The inbox receives submitted contact details, the permission selections, the UTC submission time, and the consent disclosure version. Restrict inbox access to authorized staff. Visitors submit the form to continue to the site and can leave all contact permissions unchecked.
+
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## Available Scripts

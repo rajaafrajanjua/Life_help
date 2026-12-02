@@ -1,5 +1,5 @@
 import { Phone, Mail, Clock, Shield } from 'lucide-react';
-import { PHONE_RAW, PHONE_DISPLAY, EMAIL, ADDRESS_LINE1, ADDRESS_LINE2, FILING_ID } from '../constants';
+import { PHONE_RAW, PHONE_DISPLAY, EMAIL, ADDRESS_LINE1, ADDRESS_LINE2, FILING_ID, PRIVACY_POLICY_URL } from '../constants';
 
 const PHONE = PHONE_RAW;
 
@@ -143,7 +143,7 @@ export default function Footer() {
           </p>
           <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap' }}>
             {['Privacy Policy', 'Terms of Service', 'Accessibility'].map(item => (
-              <a key={item} href="#top"
+              <a key={item} href={item === 'Privacy Policy' ? PRIVACY_POLICY_URL : '#top'}
                 style={{ color: 'rgba(255,255,255,0.28)', fontSize: '12px', transition: 'color .2s' }}
                 onMouseEnter={e => e.target.style.color = '#2ab5b5'}
                 onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.28)'}

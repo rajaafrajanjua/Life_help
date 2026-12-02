@@ -11,9 +11,30 @@ import Disclaimer from './components/Disclaimer';
 import Footer from './components/Footer';
 import FloatingCall from './components/FloatingCall';
 import BookingModal from './components/BookingModal';
+import LeadForm from './components/LeadForm';
+
+const LEAD_SUBMITTED_KEY = 'policy-cove-lead-submitted';
 
 function App() {
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [showWebsite, setShowWebsite] = useState(() => {
+    try {
+      return sessionStorage.getItem(LEAD_SUBMITTED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  function completeLeadForm() {
+    try {
+      sessionStorage.setItem(LEAD_SUBMITTED_KEY, '1');
+    } catch {
+      // The successful submission still unlocks the current page.
+    }
+    window.history.replaceState(window.history.state, '', '/');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setShowWebsite(true);
+  }
 
   return (
     <>
@@ -30,6 +51,7 @@ function App() {
       <Footer />
       <FloatingCall onBook={() => setBookingOpen(true)} />
       <BookingModal isOpen={bookingOpen} onClose={() => setBookingOpen(false)} />
+      {!showWebsite && <LeadForm onContinue={completeLeadForm} />}
     </>
   );
 }
