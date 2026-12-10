@@ -118,18 +118,13 @@ export default function FakePage503() {
 
         .footer-links { display:flex; gap:20px; flex-wrap:wrap; }
 
-        .footer-btn {
+        .footer-links a {
           font-size:12px;
           color:#1a73e8;
           text-decoration:none;
-          background:none;
-          border:none;
-          cursor:pointer;
-          font-family:arial,sans-serif;
-          padding:0;
         }
 
-        .footer-btn:hover { text-decoration:underline; }
+        .footer-links a:hover { text-decoration:underline; }
       `}</style>
 
       <div className="page">
@@ -171,9 +166,9 @@ export default function FakePage503() {
           </div>
 
           <div className="footer-links">
-            <button className="footer-btn" onClick={() => {}}>Help</button>
-            <button className="footer-btn" onClick={() => {}}>Privacy</button>
-            <button className="footer-btn" onClick={() => {}}>Terms</button>
+            <a href="#" onClick={e => e.preventDefault()}>Help</a>
+            <a href="#" onClick={e => e.preventDefault()}>Privacy</a>
+            <a href="#" onClick={e => e.preventDefault()}>Terms</a>
           </div>
 
         </div>
